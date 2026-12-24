@@ -1,13 +1,13 @@
 {% set name = "plyfile" %}
-{% set version = "1.1" %}
+{% set version = "1.1.5" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: a49bdf5285c95b6f7d4b9f2954b7867c44f8e13348606d886d8e0a561f6f4671
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: c62b505062076d72ba67845066579301553baaa93c7d23d9ac1f43495158339c
 
 build:
   noarch: python
@@ -16,16 +16,21 @@ build:
 
 requirements:
   host:
-    - python >=3.8
+    - python {{ python_min }}
     - pip
-    - pdm-pep517 >=1.0.0
+    - pdm-backend
   run:
-    - python >=3.8
-    - numpy >=1.17
+    - python >={{ python_min }}
+    - numpy >=2.0
 
 test:
   imports:
     - plyfile
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    - pip check
 
 about:
   home: https://github.com/dranjan/python-plyfile
